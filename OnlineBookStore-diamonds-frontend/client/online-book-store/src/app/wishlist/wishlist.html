@@ -1,0 +1,43 @@
+<div class="dashboard-container">
+  <header class="main-header">
+    <div class="header-left">
+      <button routerLink="/user-dashboard" class="back-btn">← Back to Home</button>
+    </div>
+
+    <div class="logo">My Wishlist ❤️</div>
+
+    <div class="header-right">
+      <button routerLink="/cart" class="cart-nav-btn">Go to Cart</button>
+    </div>
+  </header>
+
+  <main class="book-display">
+
+    <div *ngIf="wishlistItems.length === 0" class="empty-state">
+      <h3>Your wishlist is empty!</h3>
+      <p>Start liking books to see them here.</p>
+      <button routerLink="/user-dashboard" class="add-to-cart">Browse Books</button>
+    </div>
+
+    <div class="book-grid" *ngIf="wishlistItems.length > 0">
+      <div class="book-card" *ngFor="let item of wishlistItems">
+
+        <div class="book-cover">
+          <button class="remove-wish" (click)="removeFromWishlist(item.itemId)">✖</button>
+          <img [src]="item.imageUrl || 'https://via.placeholder.com/150'">
+        </div>
+
+        <div class="book-info">
+          <h4>{{ item.title }}</h4>
+          <p class="price">₹{{ item.price }}</p>
+
+          <button class="add-to-cart" (click)="moveToCart(item.itemId)">
+            Move to Cart 🛒
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div>

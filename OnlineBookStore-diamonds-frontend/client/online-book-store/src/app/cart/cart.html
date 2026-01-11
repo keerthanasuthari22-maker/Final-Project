@@ -1,0 +1,73 @@
+<div class="dashboard-container">
+  <header class="main-header">
+    <div class="header-left">
+      <button routerLink="/user-dashboard" class="back-btn">← Continue Shopping</button>
+    </div>
+    <div class="logo">Shopping Cart 🛒</div>
+    <div class="header-right">
+      <span class="items-count">{{ cartItems.length }} Items</span>
+    </div>
+  </header>
+
+  <main class="cart-layout">
+
+    <section class="cart-items-section">
+
+      <div class="cart-card" *ngFor="let item of cartItems">
+        <img [src]="item.imageUrl || 'https://via.placeholder.com/150'" class="item-img">
+
+        <div class="item-details">
+          <h4>{{ item.title }}</h4>
+          <p class="unit-price">₹{{ item.price }} per book</p>
+        </div>
+
+        <div class="item-quantity">
+          <button (click)="decrease(item)">−</button>
+          <span>{{ item.quantity }}</span>
+          <button (click)="increase(item)">+</button>
+        </div>
+
+        <div class="item-total">
+          <strong>₹{{ item.totalPrice }}</strong>
+        </div>
+
+        <button class="delete-btn" (click)="remove(item.itemId)">🗑️</button>
+      </div>
+
+      <div *ngIf="cartItems.length === 0" class="empty-cart">
+        <p>Your cart is empty.</p>
+      </div>
+
+    </section>
+
+    <aside class="checkout-section">
+      <div class="checkout-card">
+        <h3>Delivery Address</h3>
+
+        <form [formGroup]="addressForm">
+          <input type="text" formControlName="fullName" placeholder="Receiver Name">
+          <input type="text" formControlName="street" placeholder="Street Address">
+
+          <div class="row">
+            <input type="text" formControlName="city" placeholder="City">
+            <input type="text" formControlName="zipCode" placeholder="Pincode">
+          </div>
+        </form>
+
+        <hr>
+
+        <div class="price-summary">
+          <div class="summary-line">
+            <span>Total:</span>
+            <span>₹{{ totalPrice }}</span>
+          </div>
+        </div>
+<button class="checkout-btn" type="button" (click)="proceedToPayment()">
+  Proceed to Payment
+</button>
+
+      </div>
+    </aside>
+
+  </main>
+</div>

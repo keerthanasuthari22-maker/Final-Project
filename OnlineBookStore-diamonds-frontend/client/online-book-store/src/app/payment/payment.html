@@ -1,0 +1,77 @@
+<div class="dashboard-container">
+  <header class="main-header">
+    <button routerLink="/cart" class="back-btn">← Back to Cart</button>
+    <div class="logo">Secure Checkout</div>
+    <div class="header-right">
+      <span class="security-tag">🔒 SSL Encrypted</span>
+    </div>
+  </header>
+
+  <main class="cart-layout">
+    <section class="cart-items-section">
+      <div class="checkout-card">
+        <h3>Credit / Debit Card Details</h3>
+
+        <form [formGroup]="paymentForm" (ngSubmit)="onPay()">
+
+          <div class="form-group">
+            <label>Payment Method</label>
+            <select formControlName="paymentMethod">
+              <option value="CREDIT_CARD">Credit Card</option>
+              <option value="DEBIT_CARD">Debit Card</option>
+              <option value="CARD">Card</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Cardholder Name</label>
+            <input type="text" formControlName="cardHolderName">
+          </div>
+
+          <div class="form-group">
+            <label>Card Number</label>
+            <input type="text" formControlName="cardNumber" maxlength="16">
+          </div>
+
+          <div class="row">
+            <div class="form-group">
+              <label>Expiry Date</label>
+              <input type="text" formControlName="expiry">
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="password" formControlName="cvv">
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <aside class="checkout-section">
+      <div class="checkout-card">
+        <h3>Order Summary</h3>
+        <div class="price-summary">
+          <div class="summary-line">
+            <span>Total to Pay:</span>
+            <span class="total-price">₹ {{ totalAmount }}</span>
+          </div>
+        </div>
+
+        <button class="payment-btn"
+                [disabled]="paymentForm.invalid"
+                (click)="onPay()">
+          Pay ₹ {{ totalAmount }} Now
+        </button>
+
+        <button *ngIf="paymentSuccess"
+                class="payment-btn"
+                style="margin-top:10px"
+                (click)="downloadInvoice()">
+          Download Invoice (PDF)
+        </button>
+
+        <p class="secure-note">Your payment information is processed securely.</p>
+      </div>
+    </aside>
+  </main>
+</div>
